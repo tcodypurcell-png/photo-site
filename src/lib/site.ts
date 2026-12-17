@@ -1,5 +1,8 @@
 // Your details, used across the site. Edit these freely.
 export const site = {
+  // Your live address. Update after your first deploy (or when you add a custom domain).
+  // Used for link previews (iMessage, Instagram, etc.) and the sitemap.
+  url: "https://cody-purcell.netlify.app",
   name: "Cody Purcell",
   tagline: "Photographer & Filmmaker",
   description:

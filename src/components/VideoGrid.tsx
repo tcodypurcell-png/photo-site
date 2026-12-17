@@ -33,12 +33,11 @@ export default function VideoGrid({ videos }: { videos: Video[] }) {
   return (
     <>
       <ul className="container-page grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-        {videos.map((v) => (
+        {videos.map((v, i) => (
           <li key={v.id}>
             <button
               type="button"
               className="group block w-full text-left"
-              aria-label={`Play ${v.title}`}
               onClick={(e) => {
                 opener.current = e.currentTarget;
                 setCurrent(v);
@@ -48,6 +47,7 @@ export default function VideoGrid({ videos }: { videos: Video[] }) {
                 <Picture
                   file={v.poster}
                   alt=""
+                  priority={i === 0}
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   className="aspect-video w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
@@ -63,9 +63,12 @@ export default function VideoGrid({ videos }: { videos: Video[] }) {
                   </span>
                 )}
               </div>
-              <p className="mt-4 text-sm font-semibold text-accent">{v.category}</p>
-              <h2 className="mt-1 text-xl font-semibold tracking-tight">{v.title}</h2>
-              {v.caption && <p className="mt-1 text-muted">{v.caption}</p>}
+              <span className="mt-4 block text-sm font-semibold text-accent">{v.category}</span>
+              <span className="mt-1 block text-xl font-semibold tracking-tight">
+                <span className="sr-only">Play video: </span>
+                {v.title}
+              </span>
+              {v.caption && <span className="mt-1 block text-muted">{v.caption}</span>}
             </button>
           </li>
         ))}

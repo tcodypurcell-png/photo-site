@@ -28,6 +28,9 @@ export default function Hero({ photo }: { photo: Photo }) {
       });
 
       mm.add(REDUCED, () => {
+        // No autoplaying video for people who've asked for less motion.
+        const v = root.current?.querySelector("video");
+        v?.pause();
         gsap.to("[data-hero-title]", {
           opacity: 0,
           scrollTrigger: { trigger: root.current, start: "center top", end: "bottom top", scrub: true },

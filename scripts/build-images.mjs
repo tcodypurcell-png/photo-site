@@ -8,7 +8,8 @@
 //
 // Already-processed photos are skipped unless the original changed, so it's fast.
 import sharp from "sharp";
-import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
+import { readFile, writeFile, mkdir, access } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -30,18 +31,24 @@ await mkdir(OUT, { recursive: true });
 await mkdir(path.dirname(MANIFEST), { recursive: true });
 
 const manifest = {};
+const exists = async (variants) => {
+  try { await Promise.all(variants.map((v) => access(path.join(MEDIA, v.avif)))); return true; } catch { return false; }
+};
 const missing = [];
 let made = 0;
 
 for (const file of files) {
   const src = path.join(MEDIA, file);
-  let info;
-  try { info = await stat(src); } catch { missing.push(file); continue; }
+  let bytes;
+  try { bytes = await readFile(src); } catch { missing.push(file); continue; }
 
+  // A fingerprint of the file's contents: if it matches last time and the
+  // resized files still exist, there's nothing to do.
+  const hash = createHash("sha1").update(bytes).digest("hex");
   const old = previous[file];
-  if (old && old.mtime === info.mtimeMs) { manifest[file] = old; continue; }
+  if (old && old.hash === hash && (await exists(old.variants))) { manifest[file] = old; continue; }
 
-  const img = sharp(src).rotate(); // .rotate() applies the camera's EXIF orientation
+  const img = sharp(bytes).rotate(); // .rotate() applies the camera's EXIF orientation
   const { width, height } = await img.metadata().then((m) =>
     (m.orientation ?? 1) >= 5 ? { width: m.height, height: m.width } : m,
   );
@@ -63,7 +70,7 @@ for (const file of files) {
   manifest[file] = {
     width, height, variants,
     blur: `data:image/webp;base64,${blur.toString("base64")}`,
-    mtime: info.mtimeMs,
+    hash,
   };
   made++;
   console.log(`  ✓ ${file}`);

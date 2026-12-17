@@ -9,7 +9,8 @@
     "prebuild": "npm run images",
     "build": "next build",
     "start": "npx serve out",
-    "placeholders": "node scripts/make-placeholders.mjs"
+    "placeholders": "node scripts/make-placeholders.mjs",
+    "postbuild": "node -e \"require('fs').rmSync('out/media/photos',{recursive:true,force:true})\""
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -24,6 +25,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "netlify-plugin-cache": "^1.0.3",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"

@@ -104,6 +104,7 @@ export default function Gallery({ photos, categories }: { photos: Item[]; catego
               <Picture
                 file={p.file}
                 alt={p.alt}
+                priority={i < 2}
                 sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
                 className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
