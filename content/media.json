@@ -114,5 +114,42 @@
       "file": "photos/placeholder-12.jpg"
     }
   ],
-  "videos": []
+  "videos": [
+    {
+      "id": "v01",
+      "title": "Placeholder: Wedding film",
+      "category": "Events",
+      "caption": "A four-minute highlight film.",
+      "src": "videos/placeholder-01.mp4",
+      "poster": "videos/placeholder-01-poster.jpg",
+      "duration": "0:08"
+    },
+    {
+      "id": "v02",
+      "title": "Placeholder: Coastline from above",
+      "category": "Aerial",
+      "caption": "Drone reel along the coast.",
+      "src": "videos/placeholder-02.mp4",
+      "poster": "videos/placeholder-02-poster.jpg",
+      "duration": "0:08"
+    },
+    {
+      "id": "v03",
+      "title": "Placeholder: Conference recap",
+      "category": "Events",
+      "caption": "Two days in ninety seconds.",
+      "src": "videos/placeholder-03.mp4",
+      "poster": "videos/placeholder-03-poster.jpg",
+      "duration": "0:08"
+    },
+    {
+      "id": "v04",
+      "title": "Placeholder: Trail run",
+      "category": "Action",
+      "caption": "Following the lead pack.",
+      "src": "videos/placeholder-04.mp4",
+      "poster": "videos/placeholder-04-poster.jpg",
+      "duration": "0:08"
+    }
+  ]
 }

@@ -107,3 +107,17 @@ body {
   --yarl__counter_right: 0;
   font-family: var(--font-sans);
 }
+
+/* Video player popup */
+.video-dialog::backdrop {
+  background: rgb(10 10 10 / 0.94);
+  backdrop-filter: blur(8px);
+}
+.video-dialog[open] { animation: dialog-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes dialog-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-dialog[open] { animation: none; }
+}
