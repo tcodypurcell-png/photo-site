@@ -1,48 +1,47 @@
 import Link from "next/link";
-import { featuredPhotos, mediaUrl } from "@/lib/media";
-import { site } from "@/lib/site";
+import { featuredPhotos } from "@/lib/media";
+import Hero from "@/components/story/Hero";
+import ZoomReveal from "@/components/story/ZoomReveal";
+import Crossfade from "@/components/story/Crossfade";
+import HorizontalScroll from "@/components/story/HorizontalScroll";
+import Reveal from "@/components/story/Reveal";
 
-// Stage 1: static layout. Stage 2 turns the hero and the
-// featured sections into the pinned, scroll-driven story.
+// The Home scroll story is built automatically from photos marked
+// "featured": true in content/media.json, in the order they appear there:
+//   1st        → hero (unless a hero video is set in src/lib/site.ts)
+//   2nd        → zoom reveal
+//   3rd–5th    → crossfade
+//   the rest   → sideways film strip
+// Feature 8–12 photos for the best result. Reorder the file to reorder the story.
 export default function Home() {
-  const [hero, ...rest] = featuredPhotos;
+  const [hero, zoom, ...more] = featuredPhotos;
+  const crossfade = more.slice(0, 3);
+  const strip = more.length > 3 ? more.slice(3) : more;
+
   return (
     <>
-      <section className="relative flex h-[100svh] min-h-[560px] items-end overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={mediaUrl(hero.file)} alt={hero.alt} className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/30 to-transparent" />
-        <div className="container-page relative pb-20 sm:pb-28">
-          <h1 className="text-6xl font-bold tracking-tight sm:text-8xl lg:text-9xl" style={{ lineHeight: 0.95 }}>
-            {site.name}
-          </h1>
-          <p className="mt-4 text-xl text-muted sm:text-2xl">{site.tagline}</p>
-        </div>
-      </section>
+      <Hero photo={hero} />
 
-      {rest.map((p, i) => (
-        <section key={p.id} className="container-page py-24 sm:py-32">
-          <div className={`grid items-center gap-10 lg:grid-cols-12 ${i % 2 ? "lg:[&>figure]:order-2" : ""}`}>
-            <figure className="overflow-hidden rounded-2xl shadow-2xl shadow-black/50 lg:col-span-8">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={mediaUrl(p.file)} alt={p.alt} loading="lazy" className="aspect-[3/2] w-full object-cover" />
-            </figure>
-            <div className="lg:col-span-4">
-              <p className="eyebrow mb-3">{p.category}</p>
-              <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">{p.title}</h2>
-              {p.caption && <p className="mt-4 text-lg text-muted">{p.caption}</p>}
-            </div>
-          </div>
-        </section>
-      ))}
+      <Reveal className="container-page py-32 text-center sm:py-44">
+        <p className="eyebrow mb-4">Selected work</p>
+        <p className="mx-auto max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
+          Real moments, <span className="text-muted">honest light, and the stories in between.</span>
+        </p>
+      </Reveal>
 
-      <section className="container-page py-24 text-center">
+      {zoom && <ZoomReveal photo={zoom} kicker="Up close" headline="Every detail matters." />}
+
+      {crossfade.length > 0 && <Crossfade photos={crossfade} kicker="Across the work" />}
+
+      {strip.length > 0 && <HorizontalScroll photos={strip} kicker="On location" headline="From the ground to the sky." />}
+
+      <Reveal className="container-page py-32 text-center sm:py-44">
         <h2 className="headline">See the full body of work.</h2>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           <Link href="/gallery/" className="btn">Browse the gallery</Link>
           <Link href="/videos/" className="link self-center text-sm font-semibold">Watch videos ›</Link>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }
