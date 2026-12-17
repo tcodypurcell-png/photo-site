@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION_OK, REDUCED } from "@/lib/gsap";
 import { mediaUrl, type Photo } from "@/lib/media";
+import Picture from "@/components/Picture";
 import { site } from "@/lib/site";
 
 // Full-screen opener. As you scroll, the media slowly zooms in and dims while
@@ -54,8 +55,7 @@ export default function Hero({ photo }: { photo: Photo }) {
             aria-hidden
           />
         ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={mediaUrl(photo.file)} alt={photo.alt} fetchPriority="high" className="h-full w-full object-cover" />
+          <Picture file={photo.file} alt={photo.alt} sizes="100vw" priority className="h-full w-full object-cover" />
         )}
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/30 to-transparent" />

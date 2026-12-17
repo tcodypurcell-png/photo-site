@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
-import { mediaUrl, type Photo } from "@/lib/media";
+import { type Photo } from "@/lib/media";
+import Picture from "@/components/Picture";
 
 // Pinned split-screen: images stack on one side and crossfade (with a gentle
 // zoom) as you scroll, while the matching caption slides in beside them.
@@ -54,8 +55,7 @@ export default function Crossfade({ photos, kicker }: { photos: Photo[]; kicker:
               data-xf-img
               className={`overflow-hidden rounded-2xl bg-surface shadow-2xl shadow-black/50 will-change-transform group-data-[animated]:absolute group-data-[animated]:inset-0`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={mediaUrl(p.file)} alt={p.alt} loading="lazy" className={`aspect-[4/5] w-full object-cover group-data-[animated]:h-full`} />
+              <Picture file={p.file} alt={p.alt} sizes="(min-width: 1024px) 50vw, (min-width: 640px) 33vw, 100vw" className={`aspect-[4/5] w-full object-cover group-data-[animated]:h-full`} />
               <figcaption className={`px-5 py-4 group-data-[animated]:hidden`}>
                 <p className="text-sm font-semibold text-accent">{p.category}</p>
                 <p className="mt-1 text-xl font-bold tracking-tight">{p.title}</p>

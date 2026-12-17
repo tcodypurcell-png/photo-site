@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
-import { mediaUrl, type Photo } from "@/lib/media";
+import { type Photo } from "@/lib/media";
+import Picture from "@/components/Picture";
 
 // Pinned film strip: scrolling down slides the row of images sideways.
 // Fallback (no JS / reduced motion): a swipeable row with scroll-snap.
@@ -50,8 +51,7 @@ export default function HorizontalScroll({ photos, kicker, headline }: { photos:
           {photos.map((p) => (
             <figure key={p.id} className="w-[78vw] shrink-0 snap-center sm:w-[56vw] lg:w-[40vw]">
               <div className="overflow-hidden rounded-2xl shadow-2xl shadow-black/50">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={mediaUrl(p.file)} alt={p.alt} loading="lazy" className="aspect-[3/2] w-full object-cover" />
+                <Picture file={p.file} alt={p.alt} sizes="(min-width: 1024px) 40vw, (min-width: 640px) 56vw, 78vw" className="aspect-[3/2] w-full object-cover" />
               </div>
               <figcaption className="mt-4 flex items-baseline justify-between gap-4">
                 <span className="text-lg font-semibold tracking-tight">{p.title}</span>

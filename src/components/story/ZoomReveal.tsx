@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION_OK, REDUCED } from "@/lib/gsap";
-import { mediaUrl, type Photo } from "@/lib/media";
+import { type Photo } from "@/lib/media";
+import Picture from "@/components/Picture";
 
 // Pinned section: a headline sits over a small framed image; as you scroll,
 // the image grows to fill the whole screen and its caption slides in.
@@ -38,8 +39,7 @@ export default function ZoomReveal({ photo, kicker, headline }: { photo: Photo; 
     <section ref={root} className="relative h-[100svh] overflow-hidden">
       <div className="absolute inset-0 grid place-items-center">
         <div data-zoom-frame className="relative h-full w-full overflow-hidden rounded-[2rem] shadow-2xl shadow-black/60 will-change-transform">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={mediaUrl(photo.file)} alt={photo.alt} loading="lazy" className="h-full w-full object-cover" />
+          <Picture file={photo.file} alt={photo.alt} sizes="100vw" className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-bg/70 via-transparent to-transparent" />
         </div>
       </div>

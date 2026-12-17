@@ -81,3 +81,29 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Gallery: items fade up when a filter changes */
+@keyframes gallery-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.gallery-item { animation: gallery-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item { animation-name: none; }
+}
+
+/* Lightbox colors follow the site palette */
+.lightbox {
+  --yarl__color_backdrop: rgb(10 10 10 / 0.97);
+  --yarl__color_button: var(--color-muted);
+  --yarl__color_button_active: var(--color-text);
+  --yarl__slide_title_color: var(--color-text);
+  --yarl__slide_description_color: var(--color-muted);
+  --yarl__slide_captions_container_background: linear-gradient(to top, rgb(0 0 0 / 0.6), transparent);
+  --yarl__counter_color: var(--color-muted);
+  --yarl__counter_top: auto;
+  --yarl__counter_left: auto;
+  --yarl__counter_bottom: 0;
+  --yarl__counter_right: 0;
+  font-family: var(--font-sans);
+}
