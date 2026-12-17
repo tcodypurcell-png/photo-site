@@ -1,0 +1,18 @@
+{
+  "categories": ["Portraits", "Landscapes", "Events", "Action", "Aerial"],
+  "photos": [
+    { "id": "p01", "title": "Placeholder: Portrait study", "category": "Portraits", "caption": "Window light, late afternoon.", "alt": "Placeholder portrait image", "file": "photos/placeholder-01.jpg", "featured": true },
+    { "id": "p02", "title": "Placeholder: Ridge line", "category": "Landscapes", "caption": "First light over the ridge.", "alt": "Placeholder landscape image", "file": "photos/placeholder-02.jpg", "featured": true },
+    { "id": "p03", "title": "Placeholder: Reception", "category": "Events", "caption": "The first dance.", "alt": "Placeholder event image", "file": "photos/placeholder-03.jpg", "featured": true },
+    { "id": "p04", "title": "Placeholder: Downhill", "category": "Action", "caption": "1/4000s at the bottom of the run.", "alt": "Placeholder action image", "file": "photos/placeholder-04.jpg", "featured": true },
+    { "id": "p05", "title": "Placeholder: Coastline", "category": "Aerial", "caption": "400 feet above the shoreline.", "alt": "Placeholder aerial image", "file": "photos/placeholder-05.jpg", "featured": true },
+    { "id": "p06", "title": "Placeholder: Headshot", "category": "Portraits", "caption": "", "alt": "Placeholder portrait image", "file": "photos/placeholder-06.jpg" },
+    { "id": "p07", "title": "Placeholder: Keynote", "category": "Events", "caption": "", "alt": "Placeholder event image", "file": "photos/placeholder-07.jpg" },
+    { "id": "p08", "title": "Placeholder: Valley fog", "category": "Landscapes", "caption": "", "alt": "Placeholder landscape image", "file": "photos/placeholder-08.jpg" },
+    { "id": "p09", "title": "Placeholder: Gala", "category": "Events", "caption": "", "alt": "Placeholder event image", "file": "photos/placeholder-09.jpg" },
+    { "id": "p10", "title": "Placeholder: Kickflip", "category": "Action", "caption": "", "alt": "Placeholder action image", "file": "photos/placeholder-10.jpg" },
+    { "id": "p11", "title": "Placeholder: Farm grid", "category": "Aerial", "caption": "", "alt": "Placeholder aerial image", "file": "photos/placeholder-11.jpg" },
+    { "id": "p12", "title": "Placeholder: Toast", "category": "Events", "caption": "", "alt": "Placeholder event image", "file": "photos/placeholder-12.jpg" }
+  ],
+  "videos": []
+}
